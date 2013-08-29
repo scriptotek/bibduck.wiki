@@ -20,7 +20,7 @@ BIBDUCK lagrer innstillinger i `%APPDATA%\Scriptotek\Bibduck\settings.txt`. Dett
 
 Stikksedler tilpasses etter enhet. For at dette skal fungere må man derfor sette sitt LIBNR under Innstillinger, og i tillegg må stikkseddelskriver angis. Dette lagres i `%APPDATA%\Scriptotek\Bibduck\settings.txt`. Hvis man har mange maskiner (eller mange brukere) kan det være man bør se på å lage en AD-regel for å distribuere denne filen fiks ferdig til folk som ikke har den fra før. Hvis noen har gjort dette, del gjerne :)
 
-Oppsettet for stikksedler ligger i `V:\scriptotek\bibduck\plugins\stikksedler`. Hver avdeling har én egen javascriptfil (f.eks. `ureal.js`), en mappe med excel-filer (`ureal`) og en eller flere pekere i `config.json`. BIBDUCK bruker `config.json` for å velge riktig stikkseddeloppsett basert på LIBNR. 
+Oppsettet for stikksedler ligger i `V:\scriptotek\bibduck\plugins\stikksedler`. Hver avdeling har én egen javascriptfil (f.eks. `ureal.js`), en mappe med excel-filer (`ureal`) og en eller flere LIBNR definert i `config.json`. Alt dette må være på plass for at BIBDUCK-stikksedler skal virke.
 
     "formatters": {
         "lib1030300" : "humsam.js",
