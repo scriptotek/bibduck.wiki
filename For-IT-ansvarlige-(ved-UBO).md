@@ -16,21 +16,9 @@ BIBDUCK-grensesnittet er et [HTML-program](https://en.wikipedia.org/wiki/HTML_Ap
 
 BIBDUCK lagrer innstillinger i `%APPDATA%\Scriptotek\Bibduck\settings.txt`. Dette blir derfor personlige innstillinger per maskin. Årsaken til at det lagres per maskin er at man kan ønske å bruke ulike stikkseddelskrivere på ulike maskiner. Jeg vet derimot ikke om de egentlig trenger å være personlige. Det er mulig man kunne brukt `C:\Users\Default\AppData\Roaming\Scriptotek\Bibduck\settings.txt` istedet. Dette kan vi godt diskutere.
 
-Ved oppstart vil BIBDUCK se etter SNetTerms innstillinger i [Windows-registeret](https://en.wikipedia.org/wiki/Windows_Registry). Hvis man aldri har kjørt SNetTerm på maskinen (eller SNetTerm ikke er installert) vil man få feilmeldingen "Registerfeil: Fant ikke Software\\InterSoft International, Inc.\\SecureNetTerm". Hvis SNetTerm aldri har vært kjørt før løses dette enkelt og greit ved å kjøre SNetTerm. Ellers kan det være noe galt med SNetTerm-installasjonen (eller kanskje en eldre utgave av SNetTerm). Man kan da prøve å reinstallere SNetTerm. Hvis dette ikke hjelper, ta kontakt.
-
 ## Stikksedler
 
-### Lokalt tilpassede stikksedler
-
 Stikksedler tilpasses etter enhet. For at dette skal fungere må man derfor sette sitt LIBNR under Innstillinger, og i tillegg må stikkseddelskriver angis. Dette lagres i `%APPDATA%\Scriptotek\Bibduck\settings.txt`. Hvis man har mange maskiner (eller mange brukere) kan det være man bør se på å lage en AD-regel for å distribuere denne filen fiks ferdig til folk som ikke har den fra før. Hvis noen har gjort dette, del gjerne :)
-
-### Unable to set the ActivePrinter property...
-
-Hvis man får en feilmelding "Unable to set the ActivePrinter property..." har man et problem. På Realfagsbiblioteket fikk vi dette på en maskin. Vi lagde et minimalt script som ikke gjorde noe annet enn å sette [Application.ActivePrinter](http://msdn.microsoft.com/en-us/library/office/ff822927.aspx), men også dette feilet. Re-installasjon av Office hjalp ikke, så vi endte med å sette opp hele maskinen på nytt. Erik har rapportert det samme problemet på en eller flere maskiner på juridisk. Det er mulig man kan fikse problemet i Component Explorer. Fra litt googling fant jeg et interessant tips for [et lignende spørsmål](https://blogs.msdn.com/b/dataaccesstechnologies/archive/2011/01/22/the-ssis-and-excel-story-continues.aspx?Redirected=true):
-
-> My further investigation indicated that it is due to some DCOM permission settings for Microsoft Excel Application in Component Services. We need to run the command MMC comexp.msc, go to the properties of Microsoft Excel Application, under Identity, change it to The Interactive User from The Launching User (which is set by default). After making this change I was able to run the package as a scheduled Sql job successfully. However, there is still 1 little caveat when we are on x64 Windows 2008 (R2 also) Operating System where Component Services launched in 64 Bit does not show Microsoft Excel Application. In such a scenario we need to launch Component Services in x86 mode with the command MMC comexp.msc /32, rest of things remain the same.
-
-PS: Man finner "Microsoft Excel Application" under `Component Services > Computers > My Computer > DCOM Config`.
 
 ## RFID
 
@@ -39,3 +27,17 @@ PS: Man finner "Microsoft Excel Application" under `Component Services > Compute
 * RFIDIFControl.exe har kun muligheter for å sette RFID-status, ikke for å lese nåværende status. Det betyr at hvis man manuelt endrer RFID-status i RFID interface har BIBDUCK ingen mulighet til å få med seg dette. Behov for å endre RFID-status manuelt har man f.eks. når man vil skrive til en ny brikke. Etter ønske har jeg lagt inn at BIBDUCK alltid overstyrer gjeldende status når man trykker F3 i et SNetTerm-vindu. 
 
 * RFID interface-programmet kan noen ganger miste kontakten med RFID-plata. Vinduet blir da rødt og det vises en melding "Problemer med RFID-leser". Igjen har BIBDUCK ingen mulighet til å få med seg dette. RFIDIFControl.exe returnerer exitkode 0 _selv om endring av RFID-status ikke var vellykket_ (møkkaprogramvare!). Det er derfor anbefalt at man har RFID interface synlig på skjermen (ikke minimert) for å få med seg om det skulle oppstå "Problemer med RFID-leser".
+
+## Kjente feil
+
+### Registerfeil: Fant ikke Software\\InterSoft International, Inc.\\SecureNetTerm
+
+Ved oppstart vil BIBDUCK se etter SNetTerms innstillinger i [Windows-registeret](https://en.wikipedia.org/wiki/Windows_Registry). Hvis man aldri har kjørt SNetTerm på maskinen (eller SNetTerm ikke er installert) vil man få feilmeldingen "Registerfeil: Fant ikke Software\\InterSoft International, Inc.\\SecureNetTerm". Hvis SNetTerm aldri har vært kjørt før løses dette enkelt og greit ved å kjøre SNetTerm. Ellers kan det være noe galt med SNetTerm-installasjonen (eller kanskje en eldre utgave av SNetTerm). Man kan da prøve å reinstallere SNetTerm. Hvis dette ikke hjelper, ta kontakt.
+
+### Unable to set the ActivePrinter property...
+
+Hvis man får en feilmelding "Unable to set the ActivePrinter property..." har man et problem. På Realfagsbiblioteket fikk vi dette på en maskin. Vi lagde et minimalt script som ikke gjorde noe annet enn å sette [Application.ActivePrinter](http://msdn.microsoft.com/en-us/library/office/ff822927.aspx), men også dette feilet. Re-installasjon av Office hjalp ikke, så vi endte med å sette opp hele maskinen på nytt. Erik har rapportert det samme problemet på en eller flere maskiner på juridisk. Det er mulig man kan fikse problemet i Component Explorer. Fra litt googling fant jeg et interessant tips for [et lignende spørsmål](https://blogs.msdn.com/b/dataaccesstechnologies/archive/2011/01/22/the-ssis-and-excel-story-continues.aspx?Redirected=true):
+
+> My further investigation indicated that it is due to some DCOM permission settings for Microsoft Excel Application in Component Services. We need to run the command MMC comexp.msc, go to the properties of Microsoft Excel Application, under Identity, change it to The Interactive User from The Launching User (which is set by default). After making this change I was able to run the package as a scheduled Sql job successfully. However, there is still 1 little caveat when we are on x64 Windows 2008 (R2 also) Operating System where Component Services launched in 64 Bit does not show Microsoft Excel Application. In such a scenario we need to launch Component Services in x86 mode with the command MMC comexp.msc /32, rest of things remain the same.
+
+PS: Man finner "Microsoft Excel Application" under `Component Services > Computers > My Computer > DCOM Config`.
