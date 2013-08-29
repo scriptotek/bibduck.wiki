@@ -20,6 +20,16 @@ BIBDUCK lagrer innstillinger i `%APPDATA%\Scriptotek\Bibduck\settings.txt`. Dett
 
 Stikksedler tilpasses etter enhet. For at dette skal fungere må man derfor sette sitt LIBNR under Innstillinger, og i tillegg må stikkseddelskriver angis. Dette lagres i `%APPDATA%\Scriptotek\Bibduck\settings.txt`. Hvis man har mange maskiner (eller mange brukere) kan det være man bør se på å lage en AD-regel for å distribuere denne filen fiks ferdig til folk som ikke har den fra før. Hvis noen har gjort dette, del gjerne :)
 
+### Manuell stikkseddelutskrift
+
+* Stikksedler skrives normalt ut med kommandoen `stikk!` Det har ikke noe å si hvilket felt man står i. Utropstegnet forteller BIBDUCK at kommandoen er ferdig. Det er viktig at man ikke også avslutter med Enter fordi SNetTerm da kan hoppe til en ny skjerm (BIBDUCK har dessverre ikke muligheten til å avbryte key events, det er en begrensning i API-et).
+
+* Det finnes også en "Stikkseddel"-knapp i BIBDUCK-vinduet. Denne kan være grei for de som foretrekker å ha en knapp. Det har ikke lyktes meg å lage en SmartButton i selve SNetTerm som kan kommunisere med BIBDUCK (jeg har prøvd hardt!)
+
+### Automatisk stikkseddelutskrift
+
+I en periode var standardvalget å skrive ut stikksedler automatisk etter hentebeskjed fra RLIST. Etter ønske ble dette [endret 29. august](https://github.com/scriptotek/bibduck/commit/1d21aff9825b7305ba16ef0aabe39511a07a12f9), slik at standardvalget nå er at stikksedler aldri automatisk skrives ut. Det kan imidlertid konfigueres under Innstillinger for de som ønsker det.
+
 ## RFID
 
 * For å sette RFID-status brukes programmet `C:\RFIDIFControl\RFIDIFControl.exe` fra Bibliotheca. Det er derfor viktig at dette er installert :)
@@ -33,6 +43,10 @@ Stikksedler tilpasses etter enhet. For at dette skal fungere må man derfor sett
 ### Registerfeil: Fant ikke Software\\InterSoft International, Inc.\\SecureNetTerm
 
 Ved oppstart vil BIBDUCK se etter SNetTerms innstillinger i [Windows-registeret](https://en.wikipedia.org/wiki/Windows_Registry). Hvis man aldri har kjørt SNetTerm på maskinen (eller SNetTerm ikke er installert) vil man få feilmeldingen "Registerfeil: Fant ikke Software\\InterSoft International, Inc.\\SecureNetTerm". Hvis SNetTerm aldri har vært kjørt før løses dette enkelt og greit ved å kjøre SNetTerm. Ellers kan det være noe galt med SNetTerm-installasjonen (eller kanskje en eldre utgave av SNetTerm). Man kan da prøve å reinstallere SNetTerm. Hvis dette ikke hjelper, ta kontakt.
+
+### Error: Access violation at 0x... (tried to read from 0x000...), program terminated
+
+[#5](https://github.com/scriptotek/bibduck/issues/5): SNetTerm kræsjer av og til med denne feilmeldingen _under avslutning_. I praksis gjør det ikke noen skade at programmet kræsjer når det likevel skal avsluttes, men det er selvfølgelig dumt at man får en feilmelding i fleisen. Se lenken for mer info.
 
 ### Unable to set the ActivePrinter property...
 
