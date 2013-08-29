@@ -1,4 +1,4 @@
-På denne siden har jeg samlet noen erfaringer som det kan være lurt at IT-ansvarlige ved BIBDUCK-bibliotek kjenner til.
+På denne siden har jeg samlet noen erfaringer som det kan være lurt at IT-ansvarlige ved BIBDUCK-bibliotek kjenner til. Dette er en wiki -- gi meg beskjed hvis du vil være med å skrive inn dine erfaringer!!
 
 ## Installasjon
 
