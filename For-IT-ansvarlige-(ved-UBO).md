@@ -20,7 +20,11 @@ Ved oppstart vil BIBDUCK se etter SNetTerms innstillinger i [Windows-registeret]
 
 ## Stikksedler
 
-* Stikksedler kan tilpasses etter enhet. For at dette skal fungere må man derfor sette sitt LIBNR under Innstillinger, og i tillegg må stikkseddelskriver angis. Dette lagres i `%APPDATA%\Scriptotek\Bibduck\settings.txt`. Hvis man har mange maskiner (eller mange brukere) kan det være man bør se på å lage en AD-regel for å distribuere denne filen fiks ferdig til folk som ikke har den fra før. Hvis noen har gjort dette, del gjerne :)
+### Lokalt tilpassede stikksedler
+
+* Stikksedler tilpasses etter enhet. For at dette skal fungere må man derfor sette sitt LIBNR under Innstillinger, og i tillegg må stikkseddelskriver angis. Dette lagres i `%APPDATA%\Scriptotek\Bibduck\settings.txt`. Hvis man har mange maskiner (eller mange brukere) kan det være man bør se på å lage en AD-regel for å distribuere denne filen fiks ferdig til folk som ikke har den fra før. Hvis noen har gjort dette, del gjerne :)
+
+### Unable to set the ActivePrinter property...
 
 * Hvis man får en feilmelding "Unable to set the ActivePrinter property..." har man et problem. På Realfagsbiblioteket fikk vi dette på en maskin. Vi lagde et minimalt script som ikke gjorde noe annet enn å sette [Application.ActivePrinter](http://msdn.microsoft.com/en-us/library/office/ff822927.aspx), men også dette feilet. Re-installasjon av Office hjalp ikke, så vi endte med å sette opp hele maskinen på nytt. Erik har rapportert det samme problemet på en eller flere maskiner på juridisk. Det er mulig man kan fikse problemet i Component Explorer. Fra litt googling fant jeg et interessant tips for [et lignende spørsmål](https://blogs.msdn.com/b/dataaccesstechnologies/archive/2011/01/22/the-ssis-and-excel-story-continues.aspx?Redirected=true):
 
