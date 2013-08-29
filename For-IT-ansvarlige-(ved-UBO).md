@@ -1,4 +1,8 @@
-BIBDUCK-grensesnittet er et [HTML-program](https://en.wikipedia.org/wiki/HTML_Application) og kan kjøres uten noen form for installasjon. Det anbefales å kjøre BIBDUCK direkte fra `\\platon\ub-felles\scriptotek\bibduck` fremfor å lage en kopi som ikke blir oppdatert. Det ligger en snarvei med et ikon man kan dra til skrivebordet i mappen. 
+## Installasjon
+
+BIBDUCK-grensesnittet er et [HTML-program](https://en.wikipedia.org/wiki/HTML_Application) og kan kjøres uten noen form for installasjon. Det anbefales å kjøre BIBDUCK direkte fra `\\platon\ub-felles\scriptotek\bibduck` fremfor å lage en kopi som ikke blir oppdatert. 
+
+* Det ligger en snarvei med et ikon man kan dra til skrivebordet i mappen. Det finnes også en AD-regel kalt `ub_real_skrivebordssnarvei_bibduck` som man kan lenke opp (høyreklikk på en gruppe og velg `Link an Existing GPO`) for å automatisk opprette snarveien på skrivebordet ved pålogging.
 
 * Mappen inneholder [stable-treet](https://github.com/scriptotek/bibduck/tree/stable). Ideen er at utvikling skjer på [master-treet](https://github.com/scriptotek/bibduck/tree/master), som så blir flettet inn i stable-treet etter testing. I praksis får man aldri tid til grundig testing og det hender jeg må jobbe direkte med BIBDUCK-utgaven på ub-felles fordi noe må fikses der og da i skranken.
 
@@ -16,4 +20,10 @@ Ved oppstart vil BIBDUCK se etter SNetTerms innstillinger i [Windows-registeret]
 
 Stikksedler kan tilpasses etter enhet. For at dette skal fungere må man derfor sette sitt LIBNR under Innstillinger, og i tillegg må stikkseddelskriver angis. Dette lagres i `%APPDATA%\Scriptotek\Bibduck\settings.txt`. Hvis man har mange maskiner (eller mange brukere) kan det være man bør se på å lage en AD-regel for å distribuere denne filen fiks ferdig til folk som ikke har den fra før. Hvis noen har gjort dette, del gjerne :)
 
+## RFID
 
+* For å sette RFID-status brukes programmet `C:\RFIDIFControl\RFIDIFControl.exe` fra Bibliotheca. Det er derfor viktig at dette er installert :)
+
+* RFIDIFControl.exe har kun muligheter for å sette RFID-status, ikke for å lese nåværende status. Det betyr at hvis man manuelt endrer RFID-status i RFID interface har BIBDUCK ingen mulighet til å få med seg dette. Behov for å endre RFID-status manuelt har man f.eks. når man vil skrive til en ny brikke. Etter ønske har jeg lagt inn at BIBDUCK alltid overstyrer gjeldende status når man trykker F3 i et SNetTerm-vindu. 
+
+* RFID interface-programmet kan noen ganger miste kontakten med RFID-plata. Vinduet blir da rødt og det vises en melding "Problemer med RFID-leser". Igjen har BIBDUCK ingen mulighet til å få med seg dette. RFIDIFControl.exe returnerer exitkode 0 _selv om endring av RFID-status ikke var vellykket_ (møkkaprogramvare!). Det er derfor anbefalt at man har RFID interface synlig på skjermen (ikke minimert) for å få med seg om det skulle oppstå "Problemer med RFID-leser".
