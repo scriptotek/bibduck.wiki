@@ -4,7 +4,7 @@ På denne siden har jeg samlet noen erfaringer som det kan være lurt at IT-ansv
 
 BIBDUCK-grensesnittet er et [HTML-program](https://en.wikipedia.org/wiki/HTML_Application) og kan kjøres uten noen form for installasjon. Det anbefales å kjøre BIBDUCK direkte fra `\\platon\ub-felles\scriptotek\bibduck` fremfor å lage en kopi som ikke blir oppdatert. 
 
-* Det ligger en snarvei med et ikon man kan dra til skrivebordet i mappen. Det finnes også en AD-regel kalt `ub_real_skrivebordssnarvei_bibduck` som man kan lenke opp (høyreklikk på en gruppe og velg `Link an Existing GPO`) for å automatisk opprette snarveien på skrivebordet ved pålogging.
+* Det ligger en snarvei med et ikon man kan dra til skrivebordet i mappen. Det finnes også en AD-regel kalt `ub_skrivebordssnarvei_bibduck` som man kan lenke opp (høyreklikk på en gruppe og velg `Link an Existing GPO`) for å automatisk opprette snarveien på skrivebordet ved pålogging.
 
 * Mappen inneholder [stable-treet](https://github.com/scriptotek/bibduck/tree/stable). Ideen er at utvikling skjer på [master-treet](https://github.com/scriptotek/bibduck/tree/master), som så blir flettet inn i stable-treet etter testing. I praksis får man aldri tid til grundig testing og det hender jeg må jobbe direkte med BIBDUCK-utgaven på ub-felles fordi noe må fikses der og da i skranken.
 
