@@ -14,11 +14,11 @@ BIBDUCK-grensesnittet er et [HTML-program](https://en.wikipedia.org/wiki/HTML_Ap
 
 ## Innstillinger 
 
-BIBDUCK lagrer innstillinger i `%APPDATA%\Scriptotek\Bibduck\settings.txt`. Dette blir derfor personlige innstillinger per maskin. Årsaken til at det lagres per maskin er at man kan ønske å bruke ulike stikkseddelskrivere på ulike maskiner. Jeg vet derimot ikke om de egentlig trenger å være personlige. Det er mulig man kunne brukt `C:\Users\Default\AppData\Roaming\Scriptotek\Bibduck\settings.txt` istedet. Dette kan vi godt diskutere.
+BIBDUCK lagrer innstillinger i `%ALLUSERSPROFILE%\Scriptotek\Bibduck\settings.txt`. Alle brukere som logger inn på en maskin deler derfor de samme innstillingene. Innstillinger inkluderer f.eks. LIBNR og stikkseddelskriver (slik at man kan skrive ut stikksedler på en annen skriver enn standardskriver).
 
 ## Stikksedler
 
-Stikksedler tilpasses etter enhet. For at dette skal fungere må man derfor sette sitt LIBNR under Innstillinger, og i tillegg må stikkseddelskriver angis. Dette lagres i `%APPDATA%\Scriptotek\Bibduck\settings.txt`. Hvis man har mange maskiner (eller mange brukere) kan det være man bør se på å lage en AD-regel for å distribuere denne filen fiks ferdig til folk som ikke har den fra før. Hvis noen har gjort dette, del gjerne :)
+Stikksedler tilpasses etter enhet. For at dette skal fungere må man derfor sette sitt LIBNR under Innstillinger, og i tillegg må stikkseddelskriver angis. Dette lagres i `%ALLUSERSPROFILE%\Scriptotek\Bibduck\settings.txt`. Hvis man har mange maskiner (eller mange brukere) kan det være man bør se på å lage en AD-regel for å distribuere denne filen fiks ferdig til folk som ikke har den fra før. Hvis noen har gjort dette, del gjerne :)
 
 Oppsettet for stikksedler ligger i `V:\scriptotek\bibduck\plugins\stikksedler`. Hver avdeling har én egen javascriptfil (f.eks. `ureal.js`), en mappe med excel-filer (f.eks. `ureal`) og et eller flere LIBNR definert i `config.json`. Alt dette må være på plass for at BIBDUCK-stikksedler skal virke.
 
