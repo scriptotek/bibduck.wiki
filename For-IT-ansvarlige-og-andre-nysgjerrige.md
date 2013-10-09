@@ -18,33 +18,34 @@ BIBDUCK lagrer innstillinger i `%ALLUSERSPROFILE%\Scriptotek\Bibduck\settings.tx
 
 ## Stikksedler
 
-Stikksedler tilpasses etter enhet. For at dette skal fungere må man derfor sette sitt LIBNR under Innstillinger, og i tillegg må stikkseddelskriver angis. Dette lagres i `%ALLUSERSPROFILE%\Scriptotek\Bibduck\settings.txt`. Hvis man har mange maskiner (eller mange brukere) kan det være man bør se på å lage en AD-regel for å distribuere denne filen fiks ferdig til folk som ikke har den fra før. Hvis noen har gjort dette, del gjerne :)
+Stikksedler tilpasses avdeling. For at dette skal fungere må man derfor sette sitt LIBNR under Innstillinger, og i tillegg må stikkseddelskriver angis. Dette lagres i `%ALLUSERSPROFILE%\Scriptotek\Bibduck\settings.txt`. Hvis man har mange maskiner kan det være man bør se på å lage en AD-regel for å distribuere denne filen fiks ferdig til folk som ikke har den fra før. Hvis noen har gjort dette, del gjerne :)
 
-Oppsettet for stikksedler ligger i `V:\scriptotek\bibduck\plugins\stikksedler`. Hver avdeling har én egen javascriptfil (f.eks. `ureal.js`), en mappe med excel-filer (f.eks. `ureal`) og et eller flere LIBNR definert i `config.json`. Alt dette må være på plass for at BIBDUCK-stikksedler skal virke.
+Oppsettet for stikksedler ligger i `V:\scriptotek\bibduck\plugins\stikksedler`. Hver avdeling har en egen mappe med excel-filer (f.eks. `ureal`). Hvilken mappe som skal benyttes for et gitt LIBNR defineres i `config.json`:
 
-    "formatters": {
-        "lib1030300" : "humsam.js",
-        "lib1030303" : "humsam.js",
-        "lib1030010" : "humsam.js",
-        "lib1030011" : "humsam.js",
-        "lib1030000" : "ujur.js",
-        "lib1030001" : "ujur.js",
-        "lib1030002" : "ujur.js",
-        "lib1030003" : "ujur.js",
-        "lib1030004" : "ujur.js",
-        "lib1030005" : "ujur.js",
-        "lib1030006" : "ujur.js",
-        "lib1030009" : "ujur.js",
-        "lib1030015" : "ujur.js",
-        "lib1030048" : "ujur.js",
-        "lib1030500" : "ureal.js",
-        "lib1030317" : "urealinf.js",
-        "lib1032300" : "umed.js",
-        "lib1030307" : "umed.js",
-        "lib1030310" : "ureal.js"
+    "malmapper": {
+        "lib1030300" : "uhs",
+	"lib1030301" : "uhs",
+        "lib1030303" : "uhs",
+        "lib1030010" : "uhs",
+        "lib1030011" : "uhs",
+        "lib1030000" : "ujur",
+        "lib1030001" : "ujur",
+        "lib1030002" : "ujur",
+        "lib1030003" : "ujur",
+        "lib1030004" : "ujur",
+        "lib1030005" : "ujur",
+        "lib1030006" : "ujur",
+        "lib1030009" : "ujur",
+        "lib1030015" : "ujur",
+        "lib1030048" : "ujur",
+        "lib1030500" : "ureal",
+        "lib1030317" : "urealinf",
+        "lib1032300" : "umed",
+        "lib1030307" : "umed",
+        "lib1030310" : "ureal"
     }
 
-Hvis filene ikke finnes for din avdeling kan du ta utgangspunkt i `ureal.js` og mappen `ureal`. Kopier disse, omdøp til et navn som passer avdelingen og gjør tilpasninger i filene. I javascriptfilen må man erstatte alle instanser av "ureal" med sitt eget avdelingsnavn. Det er ikke nødvendig å gjøre noe mer, men man har muligheten til å tilpasse omtrent alt hvis man vil.
+Hvis man f.eks. har satt opp "1030004" som LIBNR i BibDuck vil stikksedlene hentes fra mappen `V:\scriptotek\bibduck\plugins\stikksedler\ujur`. Hvis filene ikke finnes for din avdeling kan du kopiere en annen mappe og gjøre tilpasninger i de kopierte filene. Pass også på at mappen er ført opp i `config.json`.
 
 ### Manuell stikkseddelutskrift
 
