@@ -1,4 +1,4 @@
-Excel-filene kan tilpasses uten at man må gjøre endringer i selve stikkseddelscriptet. Ved hjelp av maler instruerer man scriptet hvor informasjonen skal settes inn. Maler er ordinære tekststrenger, men omkapslet med krøllparenteser for å gjøre de lett gjenkjennelige. I en bestemt fil kan man velge å ha med så mange eller få maler man vil. Scriptet bryr seg heller ikke om hvor de er plassert.
+Excel-filene kan tilpasses uten at man må gjøre endringer i selve stikkseddelscriptet. Ved hjelp av maler viser man scriptet hvor informasjonen skal settes inn. Skriver man f.eks. `{{Ltid}}` i et Excel-ark blir dette erstattet av låntakers ltid før arket skrives ut. Maler er altså bare vanlige tekststrenger, omkapslet av krøllparenteser for å gjøre de lett gjenkjennelige. I en bestemt fil kan man velge å ha med så mange eller få maler man vil. Scriptet bryr seg heller ikke om hvor de er plassert.
 
 ## Oversikt over maler
 
