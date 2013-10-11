@@ -5,7 +5,7 @@ Excel-filene kan tilpasses uten at man må gjøre endringer i selve stikkseddels
 * Informasjon om låner:
  * `{{Navn}}`: Etternavn, Fornavn eller teksten "Fjernlån" for lån til andre bibliotek.
  * `{{Ltid}}`: LTID
- * `{{Adresse}}`: Innkallingsadresse (vises kun for lånere med ?beststed=ujur` og `kategori=4`
+ * `{{Adresse}}`: Innkallingsadresse (vises kun for lånere med `beststed=ujur` og `kategori=4`
 * Informasjon om biblioteket låner tilhører (for utlån) eller boka tilhører (for retur) :
  * `{{Libnavn}}`: navn på biblioteket 
  * `{{LIBV}}`: venstre del (de første tre tallene) i LIBNR
