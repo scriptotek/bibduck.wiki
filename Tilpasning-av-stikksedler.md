@@ -5,7 +5,7 @@ Excel-filene kan tilpasses uten at man må gjøre endringer i selve stikkseddels
 * Informasjon om låner:
  * `{{Navn}}`: Etternavn, Fornavn eller teksten "Fjernlån" for lån til andre bibliotek.
  * `{{Ltid}}`: LTID
- * `{{Adresse}}`: Innkallingsadresse (vises kun for lånere med `beststed=ujur` og `kategori=4`
+ * `{{Adresse}}`: Adresse fra `config.json` for de bestillingssteder som bruker det som alternativ til libnr (Juridisk bibliotek)
 * Informasjon om biblioteket låner tilhører (for utlån) eller boka tilhører (for retur) :
  * `{{Libnavn}}`: navn på biblioteket 
  * `{{LIBV}}`: venstre del (de første tre tallene) i LIBNR
@@ -18,6 +18,7 @@ Excel-filene kan tilpasses uten at man må gjøre endringer i selve stikkseddels
  * `{{Hentenr}}`: Hentenr for dokumenter til avhenting
  * `{{Utlånsdato}}`: Utlånsdato
  * `{{Forfallsdato}}`: Forfallsdato
+ * `{{ForfallVedResDato}}`: Forfallsdato ved reservasjon
  * `{{ForfallVedRes}}`: Vises som "Ved reservasjoner kan documentet bli innkalt fra DATO" _hvis_ forfallsdato ved reservasjon er ulik ordinær forfallsdato. Hvis de er like vises ingenting.
  * `{{InfoEgenfornyingLinje1}}` og `{{InfoEgenfornyingLinje1}}`: Se under
 * Annet
