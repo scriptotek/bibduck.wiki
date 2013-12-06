@@ -71,6 +71,8 @@ I en periode var standardvalget å skrive ut stikksedler automatisk etter henteb
 
 Ved oppstart vil BIBDUCK se etter SNetTerms innstillinger i [Windows-registeret](https://en.wikipedia.org/wiki/Windows_Registry). Hvis man aldri har kjørt SNetTerm på maskinen (eller SNetTerm ikke er installert) vil man få feilmeldingen "Registerfeil: Fant ikke Software\\InterSoft International, Inc.\\SecureNetTerm". Hvis SNetTerm aldri har vært kjørt før løses dette enkelt og greit ved å kjøre SNetTerm. Ellers kan det være noe galt med SNetTerm-installasjonen (eller kanskje en eldre utgave av SNetTerm). Man kan da prøve å reinstallere SNetTerm. Hvis dette ikke hjelper, ta kontakt.
 
+F.o.m. [97861fff](//github.com/scriptotek/bibduck/commit/97861fffd47b3ebee735601f2b715aa4b599e244) er feilmeldingen erstattet med en feilmelding som forhåpentligvis er mer forståelig.
+
 ### Error: Access violation at 0x... (tried to read from 0x000...), program terminated
 
 [#5](https://github.com/scriptotek/bibduck/issues/5): SNetTerm kræsjer av og til med denne feilmeldingen _under avslutning_. I praksis gjør det ikke noen skade at programmet kræsjer når det likevel skal avsluttes, men det er selvfølgelig dumt at man får en feilmelding i fleisen. Se lenken for mer info.
