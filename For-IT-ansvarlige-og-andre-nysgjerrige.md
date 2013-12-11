@@ -85,7 +85,7 @@ Vi har vært borti to Office-installasjoner (én på Realfagsbiblioteket og én 
 
 PS: Man finner "Microsoft Excel Application" under `Component Services > Computers > My Computer > DCOM Config`.
 
-[//github.com/scriptotek/bibduck/commit/6fbe4727d27731874bfb71ab0751a78db2513a73 Oppdatering 9.10.13]: Hvis dette problemet inntreffer viser ikke Bibduck lenger feilmelding, men bruker bare standardskriver. Det vises fortsatt en melding i loggvinduet.
+[Oppdatering 9.10.13](//github.com/scriptotek/bibduck/commit/6fbe4727d27731874bfb71ab0751a78db2513a73): Hvis dette problemet inntreffer viser ikke Bibduck lenger feilmelding, men bruker bare standardskriver. Det vises fortsatt en melding i loggvinduet.
 
 ### Minnelekasje
 
