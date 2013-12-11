@@ -65,7 +65,7 @@ I en periode var standardvalget å skrive ut stikksedler automatisk etter henteb
 
 * RFID interface-programmet kan noen ganger miste kontakten med RFID-plata. Vinduet blir da rødt og det vises en melding "Problemer med RFID-leser". Igjen har BIBDUCK ingen mulighet til å få med seg dette. RFIDIFControl.exe returnerer exitkode 0 _selv om endring av RFID-status ikke var vellykket_ (møkkaprogramvare!). Det er derfor anbefalt at man har RFID interface synlig på skjermen (ikke minimert) for å få med seg om det skulle oppstå "Problemer med RFID-leser".
 
-## Kjente feil
+## Kjente feil og problemer
 
 ### Registerfeil: Fant ikke Software\\InterSoft International, Inc.\\SecureNetTerm
 
@@ -79,12 +79,18 @@ I rev. [97861fff](//github.com/scriptotek/bibduck/commit/97861fffd47b3ebee735601
 
 ### Unable to set the ActivePrinter property...
 
-Hvis man får en feilmelding "Unable to set the ActivePrinter property..." har man et problem. På Realfagsbiblioteket fikk vi dette på en maskin. Vi lagde et minimalt script som ikke gjorde noe annet enn å sette [Application.ActivePrinter](http://msdn.microsoft.com/en-us/library/office/ff822927.aspx), men også dette feilet. Re-installasjon av Office hjalp ikke, så vi endte med å sette opp hele maskinen på nytt. Erik har rapportert det samme problemet på en eller flere maskiner på juridisk. Det er mulig man kan fikse problemet i Component Explorer. Fra litt googling fant jeg et interessant tips for [et lignende spørsmål](https://blogs.msdn.com/b/dataaccesstechnologies/archive/2011/01/22/the-ssis-and-excel-story-continues.aspx?Redirected=true) (via [denne](http://forums.asp.net/t/1169508.aspx/1)):
+Vi har vært borti to Office-installasjoner (én på Realfagsbiblioteket og én på juridisk) der det rett og slett ikke lot seg gjøre å sette skriver for et Excel-objekt fra script. Istedet fikk man feilmeldingen "Unable to set the ActivePrinter property..." Jeg lagde et minimalt script som ikke gjorde noe annet enn å sette [Application.ActivePrinter](http://msdn.microsoft.com/en-us/library/office/ff822927.aspx), men også dette feilet. Re-installasjon av Office hjalp ikke, så vi endte med å sette opp hele maskinen på nytt, og etter det har det funket fint. Det er mulig man kan fikse problemet i Component Explorer. Fra litt googling fant jeg et interessant tips for [et lignende spørsmål](https://blogs.msdn.com/b/dataaccesstechnologies/archive/2011/01/22/the-ssis-and-excel-story-continues.aspx?Redirected=true) (via [denne](http://forums.asp.net/t/1169508.aspx/1)):
 
 > My further investigation indicated that it is due to some DCOM permission settings for Microsoft Excel Application in Component Services. We need to run the command MMC comexp.msc, go to the properties of Microsoft Excel Application, under Identity, change it to The Interactive User from The Launching User (which is set by default). After making this change I was able to run the package as a scheduled Sql job successfully. However, there is still 1 little caveat when we are on x64 Windows 2008 (R2 also) Operating System where Component Services launched in 64 Bit does not show Microsoft Excel Application. In such a scenario we need to launch Component Services in x86 mode with the command MMC comexp.msc /32, rest of things remain the same.
 
 PS: Man finner "Microsoft Excel Application" under `Component Services > Computers > My Computer > DCOM Config`.
 
+[//github.com/scriptotek/bibduck/commit/6fbe4727d27731874bfb71ab0751a78db2513a73 Oppdatering 9.10.13]: Hvis dette problemet inntreffer viser ikke Bibduck lenger feilmelding, men bruker bare standardskriver. Det vises fortsatt en melding i loggvinduet.
+
 ### Minnelekasje
 
-Tada, Bibduck lekker minne! Men sakte nok til at det ikke bør skape problemer i løpet av en arbeidsdag. Problemet ligger i at Bibduck mottar [BSTRs](http://msdn.microsoft.com/en-us/library/windows/desktop/ms221069.aspx) fra SNetTerm, som mottaker egentlig er [ansvarlig for å frigjøre](http://msdn.microsoft.com/en-us/library/xda6xzx7.aspx), men det virker som det ikke finnes funksjonalitet i JavaScript for å gjøre nettopp dette. I JavaScript frigjøres minne normalt gjennom _garbage collection_, men det virker som denne prosessen ikke fanger opp BSTRs-ene. Vi har vært i kontakt med utviklerne av SNetTerm, som heller ikke så noen umiddelbar løsning på dette problemet. Den pragmatiske løsningen har blitt å kontrollere minneforbruket gjennom å redusere antallet forespørsler til et minimum. 
+Tada, Bibduck lekker minne! Men sakte nok til at det ikke bør skape problemer i løpet av en arbeidsdag. Problemet ligger i at Bibduck mottar [BSTRs](http://msdn.microsoft.com/en-us/library/windows/desktop/ms221069.aspx) fra SNetTerm, som mottaker egentlig er [ansvarlig for å frigjøre](http://msdn.microsoft.com/en-us/library/xda6xzx7.aspx), men det virker som det ikke finnes funksjonalitet i JavaScript for å gjøre nettopp dette. I JavaScript frigjøres minne normalt gjennom _garbage collection_, men det virker som denne prosessen ikke fanger opp BSTRs-ene. Vi har vært i kontakt med utviklerne av SNetTerm, som heller ikke så noen umiddelbar løsning på dette problemet. Den pragmatiske løsningen har blitt å kontrollere minneforbruket gjennom å redusere antallet forespørsler til et minimum.
+
+### Konflikt med Reference Manager
+
+[#6] Under oppstart oppretter Bibduck et midlertidig Word-objekt, som straks frigjøres. Flere samtidige instanser av Word ser imidlertid ut til å skape problemer for Reference Manager, som bruker en låst malfil.
