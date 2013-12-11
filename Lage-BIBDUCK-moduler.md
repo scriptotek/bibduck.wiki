@@ -1,6 +1,6 @@
 Bibduck laster automatisk inn alle javascript-filer i plugins-mappen. 
 
-# Din første modul
+### Din første modul
 
 Legg koden under i en fil i plugins-mappen. Du kan f.eks. kalle filen `eksempel.js`:
 
@@ -22,7 +22,7 @@ $.bibduck.plugins.push({
 
 Funksjonen `initialize` kalles av Bibduck ved oppstart. 
 
-# update-funksjonen
+### update-funksjonen
 
 En annen viktig API-funksjon er `update`, som kalles av Bibduck hvert 100 ms når et vindu er aktivt. Det er i denne man bør legge kode for å følge med på hva som skjer i Bibsys-vinduet. Her er et enkelt eksempel som viser en meldingsboks når man har søkt opp en låner fra LTSØk:
 
@@ -76,7 +76,7 @@ $.bibduck.plugins.push({
 });
 ```
 
-# Andre API-funksjoner
+### Andre API-funksjoner
 
 
 Andre funksjoner som kalles av Bibduck er `loadSettings`, `saveSettings` og `keypress` og `update`. Eksempel på bruk av `loadSettings` og `saveSettings`:
