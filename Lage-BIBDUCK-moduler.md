@@ -120,19 +120,19 @@ $.bibduck.plugins.push({
 	/**
 	 * Kalles av Bibduck når innstillingene skal lagres
 	 */
-	saveSettings: function(config, file) {
+	saveSettings: function(file) {
 
 		$.bibduck.log('Eksempelmodulen: Lagrer innstillinger', 'info');
 
 		var eksempelinnstilling = $('#eksempelinnstilling').val();
-		config.eksempelinnstilling = eksempelinnstilling;
+		$.bibduck.config.eksempelinnstilling = eksempelinnstilling;
 		file.WriteLine('eksempelinnstilling=' + eksempelinnstilling);
 	},
 
 	/**
 	 * Kalles av Bibduck når innstillingene skal lastes
 	 */
-	loadSettings: function(config, data) {
+	loadSettings: function(data) {
 
 		$.bibduck.log('Eksempelmodulen: Laster innstillinger', 'info');
 
@@ -140,8 +140,8 @@ $.bibduck.plugins.push({
 		for (var i = 0; i < data.length; i += 1) {
 			line = data[i]
 			if (line[0] === 'eksempeli nnstilling') {
-				config.eksempelinnstilling = line[1];
-				$('#eksempelinnstilling').text(config.eksempelinnstilling);
+				$.bibduck.config.eksempelinnstilling = line[1];
+				$('#eksempelinnstilling').text($.bibduck.config.eksempelinnstilling);
 			}
 		}
 	}
