@@ -34,7 +34,7 @@ Prøv gjerne å legge koden over i en fil i plugins-mappen. Du kan f.eks. kalle 
 
 ### update-funksjonen
 
-En annen viktig API-funksjon er `update`, som kalles av Bibduck hvert 100 ms når et vindu er aktivt. Det er i denne man bør legge kode for å følge med på hva som skjer i Bibsys-vinduet. Her er et enkelt eksempel som viser en meldingsboks når man har søkt opp en låner fra LTSØk:
+En annen viktig API-funksjon er `update`, som kalles av Bibduck hvert 100 ms når et vindu er aktivt. Det er i denne man bør legge kode for å følge med på hva som skjer i Bibsys-vinduet. Argumentet til funksjonen er et `Bibsys`-objekt, som definert i `script\bibsys.js`. Titt gjerne i denne filen for å se hvilke metoder som er tilgjengelig. Her er et enkelt eksempel som viser en meldingsboks når man har søkt opp en låner fra LTSØk:
 
 ```javascript
 
