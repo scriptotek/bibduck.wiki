@@ -93,4 +93,4 @@ Tada, Bibduck lekker minne! Men sakte nok til at det ikke bør skape problemer i
 
 ### Konflikt med Reference Manager
 
-[#6] Under oppstart oppretter Bibduck et midlertidig Word-objekt, som straks frigjøres. Flere samtidige instanser av Word ser imidlertid ut til å skape problemer for Reference Manager, som bruker en låst malfil.
+[#6](https://github.com/scriptotek/bibduck/issues/6): Under oppstart oppretter Bibduck et midlertidig Word-objekt, som straks frigjøres. Flere samtidige instanser av Word ser imidlertid ut til å skape problemer for Reference Manager, som bruker en låst malfil.
