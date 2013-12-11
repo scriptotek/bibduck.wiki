@@ -2,8 +2,19 @@ Bibduck laster automatisk inn alle javascript-filer i plugins-mappen.
 
 ### Din første modul
 
-Legg koden under i en fil i plugins-mappen. Du kan f.eks. kalle filen `eksempel.js`:
-
+En modul er egentlig bare et javascript-objekt:
+```javascript
+var minModul = {
+	initialize: function() {
+		$.bibduck.log('Hei, jeg er eksempelmodulen!', 'info');
+	}
+};
+```
+For å registrere objektet som en Bibduck-modul slenger du det inn i listen `$.bibduck.plugins`:
+```javascript
+$.bibduck.plugins.push(minModul);
+```
+Bibduck vil nå skjønne at det er en Bibduck-modul og kalle funksjonen `initialize` ved oppstart. Vi kan forresten like godt registrere modulen i samme operasjon som vi definerer den, slik:
 ```javascript
 $.bibduck.plugins.push({
 
@@ -19,8 +30,7 @@ $.bibduck.plugins.push({
 	}
 });
 ```
-
-Funksjonen `initialize` kalles av Bibduck ved oppstart. 
+Prøv gjerne å legge koden over i en fil i plugins-mappen. Du kan f.eks. kalle filen `eksempel.js`:
 
 ### update-funksjonen
 
