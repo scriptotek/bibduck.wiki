@@ -67,17 +67,21 @@ I en periode var standardvalget å skrive ut stikksedler automatisk etter henteb
 
 ## Kjente feil og problemer
 
+### [#8 RFID-modus kan bli hengende igjen ved bytte mellom vinduer eller faner](https://github.com/scriptotek/bibduck/issues/8)
+
+Ved bytte mellom to faner/vinduer med ulik RFID-modus, kan RFID-modus i noen tilfeller bli hengende igjen helt til Bibduck registrerer at fane-/vindusbyttet har skjedd. Normalt registrerer Bibduck dette raskt nok til at det ikke er noe problem, men det er noen unntak. [Les mer](https://github.com/scriptotek/bibduck/issues/8)
+
 ### Registerfeil: Fant ikke Software\\InterSoft International, Inc.\\SecureNetTerm
 
 Ved oppstart vil BIBDUCK se etter SNetTerms innstillinger i [Windows-registeret](https://en.wikipedia.org/wiki/Windows_Registry). Hvis man aldri har kjørt SNetTerm på maskinen (eller SNetTerm ikke er installert) vil man få feilmeldingen "Registerfeil: Fant ikke Software\\InterSoft International, Inc.\\SecureNetTerm". Hvis SNetTerm aldri har vært kjørt før løses dette enkelt og greit ved å kjøre SNetTerm. Ellers kan det være noe galt med SNetTerm-installasjonen (eller kanskje en eldre utgave av SNetTerm). Man kan da prøve å reinstallere SNetTerm. Hvis dette ikke hjelper, ta kontakt.
 
 I rev. [97861fff](//github.com/scriptotek/bibduck/commit/97861fffd47b3ebee735601f2b715aa4b599e244) ble feilmeldingen erstattet med en feilmelding som forhåpentligvis er mer forståelig.
 
-### Error: Access violation at 0x... (tried to read from 0x000...), program terminated
+### [#5 Error: Access violation at 0x... (tried to read from 0x000...), program terminated](https://github.com/scriptotek/bibduck/issues/5)
 
 [#5](https://github.com/scriptotek/bibduck/issues/5): SNetTerm kræsjer av og til med denne feilmeldingen _under avslutning_. I praksis gjør det ikke noen skade at programmet kræsjer når det likevel skal avsluttes, men det er selvfølgelig dumt at man får en feilmelding i fleisen. Se lenken for mer info.
 
-### Unable to set the ActivePrinter property...
+### Unable to set the ActivePrinter property... (stikksedler)
 
 Vi har vært borti to Office-installasjoner (én på Realfagsbiblioteket og én på juridisk) der det rett og slett ikke lot seg gjøre å sette skriver for et Excel-objekt fra script. Istedet fikk man feilmeldingen "Unable to set the ActivePrinter property..." Jeg lagde et minimalt script som ikke gjorde noe annet enn å sette [Application.ActivePrinter](http://msdn.microsoft.com/en-us/library/office/ff822927.aspx), men også dette feilet. Re-installasjon av Office hjalp ikke, så vi endte med å sette opp hele maskinen på nytt, og etter det har det funket fint. Det er mulig man kan fikse problemet i Component Explorer. Fra litt googling fant jeg et interessant tips for [et lignende spørsmål](https://blogs.msdn.com/b/dataaccesstechnologies/archive/2011/01/22/the-ssis-and-excel-story-continues.aspx?Redirected=true) (via [denne](http://forums.asp.net/t/1169508.aspx/1)):
 
