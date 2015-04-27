@@ -2,7 +2,7 @@ På denne siden har jeg samlet noen erfaringer som det kan være lurt at IT-ansv
 
 ## Installasjon
 
-BIBDUCK-grensesnittet er et [HTML-program](https://en.wikipedia.org/wiki/HTML_Application) og kan kjøres uten noen form for installasjon. Det anbefales å kjøre BIBDUCK direkte fra `\\platon\ub-felles\scriptotek\bibduck` fremfor å lage en kopi som ikke blir oppdatert. 
+BIBDUCK-grensesnittet er et [HTML-program](https://en.wikipedia.org/wiki/HTML_Application) og kan kjøres uten noen form for installasjon. Det anbefales å kjøre BIBDUCK direkte fra `\\kant\ub-felles\scriptotek\bibduck` fremfor å lage en kopi som ikke blir oppdatert. 
 
 * Det ligger en snarvei med et ikon man kan dra til skrivebordet i mappen. Det finnes også en AD-regel kalt `ub_skrivebordssnarvei_bibduck` som man kan lenke opp (høyreklikk på en gruppe og velg `Link an Existing GPO`) for å automatisk opprette snarveien på skrivebordet ved pålogging.
 
